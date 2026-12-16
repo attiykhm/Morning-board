@@ -25,10 +25,56 @@
 <button onclick="dekita(this)">👟　くつ　はく</button>
 
 <script>
+  function kyou(){
+    const now = new Date();
+    return now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+  }
+  
   function dekita(button){
     button.innerHTML = "🌸　できた！　🌸";
     button.style.backgroundColor = "#dddddd";
+
+    const buttons = document.querySelectorAll("button");
+    const states = [];
+
+    buttons.forEach(function(b) {
+      states.push(b.innerHTML === "🌸　できた！　🌸");
+    });
+
+    localStorage.setItem("date",kyou());
+    localStirage.setItem("states", JSON.stringify(states));
   }
+
+  functin restore(){
+    const saveDate = localStorage.getItem("date");
+
+    if(saveDate !== kyou()){
+      localStorage.removeItem("states");
+      localStorage.setItem("date",kyou());
+      return;
+    }
+
+    const states = JSON.parse(
+      localStorage.getItem("states")||"[]"
+      );
+
+    const burrons = document.querySelectorAll("button");
+
+    buttons.forEach(function(button,i){
+      if(states[i]){
+        button.innerHTML = "🌸　できた！　🌸";
+        button.style.backgroundColor = "#dddddd";
+      }
+    });
+  }
+
+  restore();
+
+  setInterval(function(){
+    if(localStorage.getItem("date") !== kyou()){
+      location.reload();
+    }
+  },60000);
 </script>
 
 
