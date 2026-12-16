@@ -14,7 +14,7 @@
 
 <h2>🌟きょうも　がんばろう</h2>
 
-<button>🚽　といれ　いく</button>
+<button onclick="dekita(this)">🚽　といれ　いく</button>
 <button>🩲　ぱんつ　はく</button>
 <button>👕　おきがえ</button>
 <button>🎒　ほいくえん　じゅんび</button>
@@ -23,6 +23,13 @@
 <button>🧥　じゃんばー　きる</button>
 <button>🧦　くつした　はく</button>
 <button>👟　くつ　はく</button>
+
+<script>
+  function dekita(button){
+    button.innerHTML = "🌸　できた！　🌸";
+    button.style.backgroundColor = "#dddddd";
+  }
+</script>
 
 
 
